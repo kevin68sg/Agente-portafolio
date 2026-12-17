@@ -5,11 +5,15 @@ Agente de automatización desarrollado con Node.js y GitHub Actions. Mantiene el
 ## Qué hace
 
 - Cada lunes a las 09:00 UTC propone el siguiente estilo visual de una rotación de cinco: Bento suave, Terminal, Dashboard de desarrollador, Neón de código y Escena 3D orbital.
+- El estilo 3D orbital incorpora una escena interactiva con planetas texturizados, anillos orbitales, cinturón de asteroides, satélites, nebulosas y estrellas; las tarjetas mantienen enlaces accesibles a los proyectos.
+- La escena adapta la animación al movimiento reducido y pausa el renderizado cuando queda fuera de pantalla o la pestaña está oculta.
 - Desde **Issues → Cambiar contenido del portafolio** permite solicitar que se añada, quite o reordene un proyecto.
 - Valida campos, slugs, direcciones web y el orden de los proyectos antes de preparar el cambio.
 - Abre un pull request en borrador en [`kevin68sg/kevin68sg.github.io`](https://github.com/kevin68sg/kevin68sg.github.io). No publica cambios directamente.
 
 El sitio solo cambia cuando se revisa y combina el pull request en el repositorio original. GitHub Pages despliega entonces el contenido de `main`.
+
+La implementación actual del portafolio activa `3d-world`. La rotación semanal puede proponer otro estilo en futuras ejecuciones.
 
 ## Preparar el acceso al portafolio original
 

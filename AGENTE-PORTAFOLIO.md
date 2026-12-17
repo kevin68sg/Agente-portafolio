@@ -26,6 +26,14 @@ El workflow `Propuesta semanal de diseño` se ejecuta los lunes a las 09:00 UTC 
 
 Si el estilo ya está aplicado, no crea cambios innecesarios. Si hay un cambio, el workflow abre un PR en borrador en el repositorio original.
 
+### Escena 3D orbital (`3d-world`)
+
+El diseño 3D se representa con Three.js y combina un planeta principal texturizado con atmósfera y varias capas de anillos, lunas, planetas secundarios, una sonda, un cinturón de asteroides instanciado, nebulosas y un campo de estrellas. Las tarjetas flotantes muestran proyectos destacados y conservan enlaces navegables y accesibles.
+
+La escena responde suavemente al puntero, respeta `prefers-reduced-motion` y detiene el bucle de renderizado cuando la pestaña está oculta o la escena sale del área visible. También contempla la pérdida del contexto WebGL y libera los recursos gráficos al desmontarse.
+
+En la actualización visual de diciembre de 2026 se volvió a activar `3d-world` como diseño actual y se ampliaron las tarjetas para incluir tres proyectos destacados.
+
 ## Cambios de proyectos
 
 El workflow `Solicitud de cambio del portafolio` se activa cuando se abre un Issue cuyo título empieza por `[Portafolio]`. El formulario permite añadir, quitar o reordenar proyectos.
