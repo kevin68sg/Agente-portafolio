@@ -17,9 +17,7 @@ Los workflows de este repositorio necesitan permiso para leer el código y abrir
 
 1. Crea un token de acceso personal de grano fino en GitHub. Limítalo al repositorio `kevin68sg/kevin68sg.github.io` y concede **Contents: Read and write** y **Pull requests: Read and write**.
 2. En **Settings → Secrets and variables → Actions** de este repositorio, crea el secreto `PORTFOLIO_REPO_TOKEN` con ese token.
-3. En el repositorio original, permite que GitHub Actions cree pull requests si el ajuste está desactivado: **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
-
-El token se usa solo como secreto de Actions para abrir pull requests en el repositorio indicado. No lo guardes en el código ni en un archivo `.env` que subas a GitHub.
+El token se usa solo como secreto de Actions para acceder al repositorio indicado y abrir pull requests. No lo guardes en el código ni en un archivo `.env` que subas a GitHub.
 
 ## Estructura
 
