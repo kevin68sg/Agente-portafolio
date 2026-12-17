@@ -1,0 +1,82 @@
+name: Cambiar contenido del portafolio
+description: Añade, quita o reordena proyectos. El agente preparará un PR para revisar.
+title: "[Portafolio] "
+body:
+  - type: dropdown
+    id: accion
+    attributes:
+      label: Acción
+      options:
+        - Añadir proyecto
+        - Quitar proyecto
+        - Reordenar proyectos
+    validations:
+      required: true
+  - type: input
+    id: slug
+    attributes:
+      label: Slug del proyecto
+      description: Para quitar, indica el slug. Para añadir, puedes dejarlo vacío y se genera desde el nombre.
+      placeholder: mi-proyecto
+  - type: input
+    id: nombre
+    attributes:
+      label: Nombre
+      description: Nombre del proyecto que quieres añadir.
+  - type: textarea
+    id: resumen
+    attributes:
+      label: Resumen
+      description: Una descripción breve para la tarjeta del proyecto.
+  - type: input
+    id: tecnologias
+    attributes:
+      label: Tecnologías
+      description: Separa las tecnologías con comas.
+      placeholder: React, TypeScript, Vite
+  - type: input
+    id: repositorio
+    attributes:
+      label: Repositorio
+      description: URL del repositorio del proyecto (opcional).
+  - type: input
+    id: demo
+    attributes:
+      label: Demo
+      description: URL de la demo (opcional).
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema
+      description: Opcional; se muestra en el detalle del proyecto.
+  - type: textarea
+    id: solucion
+    attributes:
+      label: Solución
+      description: Opcional; se muestra en el detalle del proyecto.
+  - type: textarea
+    id: responsabilidad
+    attributes:
+      label: Mi responsabilidad
+      description: Opcional; se muestra en el detalle del proyecto.
+  - type: textarea
+    id: arquitectura
+    attributes:
+      label: Arquitectura
+      description: Opcional; se muestra en el detalle del proyecto.
+  - type: textarea
+    id: retos
+    attributes:
+      label: Retos
+      description: Opcional; se muestra en el detalle del proyecto.
+  - type: textarea
+    id: resultado
+    attributes:
+      label: Resultado
+      description: Opcional; se muestra en el detalle del proyecto.
+  - type: input
+    id: orden
+    attributes:
+      label: Orden de slugs
+      description: Para reordenar, escribe todos los slugs actuales una vez, separados por comas.
+      placeholder: cognopeoplehub, asignaciones-fp

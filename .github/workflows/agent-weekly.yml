@@ -1,0 +1,47 @@
+name: Propuesta semanal de diseño
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  proponer-diseno:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener el código del agente
+        uses: actions/checkout@v4
+
+      - name: Obtener el portafolio original
+        uses: actions/checkout@v4
+        with:
+          repository: kevin68sg/kevin68sg.github.io
+          ref: main
+          token: ${{ secrets.PORTFOLIO_REPO_TOKEN }}
+          path: portfolio
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Elegir el diseño de esta semana
+        env:
+          PORTFOLIO_DIR: portfolio
+        run: node scripts/portfolio-agent.js weekly
+
+      - name: Abrir pull request en el portafolio original
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.PORTFOLIO_REPO_TOKEN }}
+          path: portfolio
+          branch: codex/renovacion-${{ github.run_id }}
+          delete-branch: true
+          commit-message: "Proponer nuevo diseño semanal"
+          title: "Propuesta semanal de diseño del portafolio"
+          body: |
+            El agente propone el diseño de esta semana. Revisa los cambios y combina este pull request para aplicarlos al sitio.
+          draft: true

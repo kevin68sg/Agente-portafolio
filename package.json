@@ -1,0 +1,11 @@
+{
+  "name": "portafolio-agente",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Agente de GitHub Actions que prepara cambios revisables para el portafolio de Kevin.",
+  "scripts": {
+    "weekly": "node scripts/portfolio-agent.js weekly",
+    "request": "node scripts/portfolio-agent.js request"
+  }
+}

@@ -1,0 +1,49 @@
+name: Solicitud de cambio del portafolio
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+  issues: read
+
+jobs:
+  preparar-cambio:
+    if: startsWith(github.event.issue.title, '[Portafolio]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener el código del agente
+        uses: actions/checkout@v4
+
+      - name: Obtener el portafolio original
+        uses: actions/checkout@v4
+        with:
+          repository: kevin68sg/kevin68sg.github.io
+          ref: main
+          token: ${{ secrets.PORTFOLIO_REPO_TOKEN }}
+          path: portfolio
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Aplicar la solicitud a una copia del portafolio
+        env:
+          AGENT_ISSUE_BODY: ${{ github.event.issue.body }}
+          PORTFOLIO_DIR: portfolio
+        run: node scripts/portfolio-agent.js request
+
+      - name: Abrir pull request en el portafolio original
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.PORTFOLIO_REPO_TOKEN }}
+          path: portfolio
+          branch: codex/solicitud-${{ github.event.issue.number }}
+          delete-branch: true
+          commit-message: "Actualizar contenido del portafolio"
+          title: "Solicitud del portafolio #${{ github.event.issue.number }}"
+          body: |
+            Cambio preparado desde el Issue #${{ github.event.issue.number }}. Revisa el contenido y combina este pull request para publicarlo.
+          draft: true
